@@ -1,0 +1,21 @@
+[project]
+name = "web-python-django"
+type = "web"
+stack = "python"
+template = "django"
+ci = "github"
+language = "python"
+
+[source_host]
+kind = "github"
+repo = "actionplatform-playground/web-python-django"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
+
+[build]
+start = "python -m gunicorn --bind 0.0.0.0:${PORT:-8000} app.wsgi:application"
+
+[gitflow.protection]
+enforce = true
